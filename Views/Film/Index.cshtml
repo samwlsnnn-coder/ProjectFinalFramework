@@ -1,0 +1,60 @@
+@model List<MembershipXXI.Models.Film>
+@{ ViewData["Title"] = "Film"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-film"></i>Daftar film</h1>
+        <p class="page-sub">Katalog film yang tayang di bioskop XXI.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah film</a>
+</div>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<form method="get" class="row g-2 mb-3 toolbar">
+    <div class="col-sm-6 col-md-4">
+        <input name="q" value="@ViewData["q"]" class="form-control" placeholder="Cari judul atau genre" />
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-secondary"><i class="bi bi-search me-1"></i>Cari</button></div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty panel panel-pad"><i class="bi bi-inbox"></i><p>Belum ada film yang cocok. Tambahkan film baru untuk memulai.</p></div>
+}
+else
+{
+    <div class="table-responsive panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>Judul</th><th>Genre</th><th class="text-end">Durasi</th><th>Rating</th><th>Status</th><th class="text-end">Harga tiket</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.Title</td>
+                <td>@f.Genre</td>
+                <td class="text-end">@f.DurationMinutes menit</td>
+                <td>@f.Rating.Label()</td>
+                <td>
+                    <span class="badge @(f.Status == FilmStatus.NowShowing ? "text-bg-success" : f.Status == FilmStatus.ComingSoon ? "text-bg-info" : "text-bg-secondary")">@f.Status.Label()</span>
+                </td>
+                <td class="text-end">Rp @f.TicketPrice.ToString("N0")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-sm btn-outline-primary">Ubah</a>
+                    <a asp-action="Delete" asp-route-id="@f.Id" class="btn btn-sm btn-outline-danger">Hapus</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}

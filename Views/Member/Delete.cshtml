@@ -1,0 +1,21 @@
+@model MembershipXXI.Models.Member
+@{ ViewData["Title"] = "Hapus member"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-trash3-fill"></i>Hapus member?</h1>
+    </div>
+</div>
+<div class="col-lg-7 col-xl-6 px-0">
+<div class="panel panel-pad">
+<div class="alert alert-warning">
+    Member <strong>@Model.FullName</strong> (@Model.CardNumber) dan @Model.Points.ToString("N0") poinnya
+    akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.CardNumber" method="post">
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash3-fill me-1"></i>Hapus member</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Batal</a>
+</form>
+</div>
+</div>

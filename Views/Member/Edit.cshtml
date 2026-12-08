@@ -1,0 +1,19 @@
+@model MembershipXXI.Dtos.MemberWriteRequest
+@{ ViewData["Title"] = "Ubah member"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-pencil-square"></i>Ubah member</h1>
+    </div>
+</div>
+<div class="col-lg-7 col-xl-6 px-0">
+<div class="panel panel-pad">
+    <form asp-action="Edit" asp-route-id="@Model.CardNumber" method="post">
+        <partial name="_MemberFields" model="Model" view-data='new ViewDataDictionary(ViewData) { { "LockCard", true } }' />
+        <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Batal</a>
+    </form>
+</div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,56 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model MembershipXXI.Dtos.TransaksiCreateRequest
+@{
+    ViewData["Title"] = "Beli tiket";
+    var members = ViewData["Members"] as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var films = ViewData["Films"] as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var bioskops = ViewData["Bioskops"] as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-ticket-perforated-fill"></i>Beli tiket</h1>
+        <p class="page-sub">Poin ditambahkan otomatis ke member setelah transaksi.</p>
+    </div>
+</div>
+<div class="col-lg-7 col-xl-6 px-0">
+<div class="panel panel-pad">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="CardNumber" class="form-label"></label>
+            <select asp-for="CardNumber" asp-items="members" class="form-select">
+                <option value="">-- Pilih member --</option>
+            </select>
+            <span asp-validation-for="CardNumber" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="FilmId" class="form-label"></label>
+            <select asp-for="FilmId" asp-items="films" class="form-select">
+                <option value="0">-- Pilih film --</option>
+            </select>
+            <span asp-validation-for="FilmId" class="text-danger"></span>
+            <div class="form-text">Hanya film yang sedang tayang.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BioskopId" class="form-label"></label>
+            <select asp-for="BioskopId" asp-items="bioskops" class="form-select">
+                <option value="0">-- Pilih bioskop --</option>
+            </select>
+            <span asp-validation-for="BioskopId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TicketCount" class="form-label"></label>
+            <input asp-for="TicketCount" type="number" min="1" max="10" class="form-control" />
+            <span asp-validation-for="TicketCount" class="text-danger"></span>
+            <div class="form-text">Setiap Rp @Transaksi.RupiahPerPoint.ToString("N0") belanja mendapat 1 poin. Total dan poin dihitung otomatis.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Proses transaksi</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Batal</a>
+    </form>
+</div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

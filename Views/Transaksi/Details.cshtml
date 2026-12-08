@@ -1,0 +1,52 @@
+@model MembershipXXI.Models.Transaksi
+@{ ViewData["Title"] = "Detail transaksi"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-receipt"></i>Transaksi #@Model.Id</h1>
+        <p class="page-sub">@Model.CreatedAt.ToLocalTime().ToString("dddd, dd MMMM yyyy HH:mm")</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Create" asp-route-card="@Model.Member.CardNumber" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Beli tiket lagi</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Semua transaksi</a>
+    </div>
+</div>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel panel-pad">
+            <dl class="member-card row mb-0">
+                <dt class="col-sm-4">Member</dt>
+                <dd class="col-sm-8">
+                    <a asp-controller="Member" asp-action="Details" asp-route-id="@Model.Member.CardNumber" class="fw-semibold text-decoration-none">@Model.Member.FullName</a>
+                    <span class="text-muted small">(@Model.Member.CardNumber)</span>
+                </dd>
+                <dt class="col-sm-4">Film</dt><dd class="col-sm-8">@Model.Film.Title</dd>
+                <dt class="col-sm-4">Bioskop</dt><dd class="col-sm-8">@Model.Bioskop.Name, @Model.Bioskop.City</dd>
+                <dt class="col-sm-4">Jumlah tiket</dt><dd class="col-sm-8">@Model.TicketCount</dd>
+                <dt class="col-sm-4">Harga per tiket</dt><dd class="col-sm-8">Rp @Model.PricePerTicket.ToString("N0")</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="panel panel-pad">
+            <div class="text-muted small fw-semibold">TOTAL BAYAR</div>
+            <div class="stat-value fs-2">Rp @Model.TotalAmount.ToString("N0")</div>
+            <hr />
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Poin didapat</span>
+                <span class="fw-bold text-success">+@Model.PointsEarned.ToString("N0")</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted">Poin member sekarang</span>
+                <span class="fw-bold">@Model.Member.Points.ToString("N0") <span class="tier tier-@Model.Member.Tier.ToString().ToLower() ms-1">@Model.Member.Tier</span></span>
+            </div>
+            <a asp-action="Index" asp-route-card="@Model.Member.CardNumber" class="btn btn-outline-secondary w-100 mt-3">Riwayat member ini</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+@model MembershipXXI.Dtos.FilmWriteRequest
+@{ ViewData["Title"] = "Tambah film"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-plus-circle-fill"></i>Tambah film</h1>
+    </div>
+</div>
+<div class="col-lg-7 col-xl-6 px-0">
+<div class="panel panel-pad">
+    <form asp-action="Create" method="post">
+        <partial name="_FilmFields" model="Model" />
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Batal</a>
+    </form>
+</div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

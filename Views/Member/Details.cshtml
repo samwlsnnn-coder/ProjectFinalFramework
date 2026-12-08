@@ -1,0 +1,84 @@
+@model MembershipXXI.Models.Member
+@{
+    ViewData["Title"] = "Detail member";
+
+    // Batas poin tiap tier (sama dengan Member.TierFor)
+    int[] steps = { 0, 1000, 5000, 10000 };
+    string[] names = { "Regular", "Silver", "Gold", "Platinum" };
+    var idx = (int)Model.Tier;
+    var isTop = idx >= steps.Length - 1;
+    var remaining = isTop ? 0 : Math.Max(0, steps[idx + 1] - Model.Points);
+    var pct = isTop ? 100 : Math.Clamp((Model.Points - steps[idx]) * 100 / (steps[idx + 1] - steps[idx]), 0, 100);
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-person-badge-fill"></i>@Model.FullName</h1>
+        <p class="page-sub">Detail keanggotaan dan aktivitas member.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.CardNumber" class="btn btn-primary"><i class="bi bi-pencil-square me-1"></i>Ubah</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Kembali</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="xxi-card t-@Model.Tier.ToString().ToLower()">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="brand">XXI<small>MEMBER</small></span>
+                <span class="tier">@Model.Tier</span>
+            </div>
+            <div class="card-no">@Model.CardNumber</div>
+            <div class="d-flex justify-content-between align-items-end">
+                <div>
+                    <div class="lbl">Nama</div>
+                    <div class="holder">@Model.FullName</div>
+                </div>
+                <div class="text-end">
+                    <div class="lbl">Poin</div>
+                    <div class="pts">@Model.Points.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-pad mt-3">
+            @if (isTop)
+            {
+                <div class="fw-semibold"><i class="bi bi-trophy-fill text-gold me-1"></i>Tier tertinggi tercapai</div>
+                <div class="small text-muted mt-1">Member ini sudah berada di tier Platinum.</div>
+            }
+            else
+            {
+                <div class="d-flex justify-content-between small fw-semibold mb-2">
+                    <span>Menuju @names[idx + 1]</span>
+                    <span class="text-muted">@remaining.ToString("N0") poin lagi</span>
+                </div>
+                <div class="progress-slim"><div style="width:@(pct)%"></div></div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="panel panel-pad">
+            <dl class="member-card row mb-0">
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.Email</dd>
+                <dt class="col-sm-4">Telepon</dt><dd class="col-sm-8">@Model.Phone</dd>
+                <dt class="col-sm-4">Tanggal lahir</dt><dd class="col-sm-8">@Model.BirthDate.ToString("dd MMM yyyy")</dd>
+                <dt class="col-sm-4">Bergabung</dt><dd class="col-sm-8">@Model.JoinedAt.ToLocalTime().ToString("dd MMM yyyy")</dd>
+                <dt class="col-sm-4">Status</dt>
+                <dd class="col-sm-8"><span class="badge @(Model.IsActive ? "text-bg-success" : "text-bg-secondary")">@(Model.IsActive ? "Aktif" : "Nonaktif")</span></dd>
+            </dl>
+        </div>
+
+        <div class="panel panel-pad mt-3">
+            <h2 class="panel-title"><i class="bi bi-lightning-charge-fill"></i>Aksi cepat</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Transaksi" asp-action="Create" asp-route-card="@Model.CardNumber" class="btn btn-outline-primary"><i class="bi bi-ticket-perforated-fill me-1"></i>Beli tiket</a>
+                <a asp-controller="Transaksi" asp-action="Index" asp-route-card="@Model.CardNumber" class="btn btn-outline-secondary"><i class="bi bi-receipt me-1"></i>Riwayat transaksi</a>
+                <a asp-controller="Penukaran" asp-action="Create" asp-route-card="@Model.CardNumber" class="btn btn-outline-success"><i class="bi bi-gift-fill me-1"></i>Tukar poin</a>
+                <a asp-controller="Penukaran" asp-action="Index" asp-route-card="@Model.CardNumber" class="btn btn-outline-secondary"><i class="bi bi-arrow-left-right me-1"></i>Riwayat penukaran</a>
+            </div>
+        </div>
+    </div>
+</div>

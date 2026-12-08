@@ -1,0 +1,52 @@
+@model List<MembershipXXI.Models.Transaksi>
+@{ ViewData["Title"] = "Transaksi"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-ticket-perforated-fill"></i>Riwayat transaksi</h1>
+        <p class="page-sub">Riwayat pembelian tiket beserta poin yang didapat.</p>
+    </div>
+    <a asp-action="Create" asp-route-card="@ViewData["card"]" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Beli tiket</a>
+</div>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+<form method="get" class="row g-2 mb-3 toolbar">
+    <div class="col-sm-6 col-md-4">
+        <input name="card" value="@ViewData["card"]" class="form-control" placeholder="Filter nomor kartu member" />
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-secondary"><i class="bi bi-funnel me-1"></i>Filter</button></div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty panel panel-pad"><i class="bi bi-inbox"></i><p>Belum ada transaksi yang cocok.</p></div>
+}
+else
+{
+    <div class="table-responsive panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>Waktu</th><th>Member</th><th>Film</th><th>Bioskop</th><th class="text-end">Tiket</th><th class="text-end">Total</th><th class="text-end">Poin</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td class="text-nowrap">@t.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</td>
+                <td>@t.Member.FullName <span class="text-muted small">@t.Member.CardNumber</span></td>
+                <td>@t.Film.Title</td>
+                <td>@t.Bioskop.Name</td>
+                <td class="text-end">@t.TicketCount</td>
+                <td class="text-end">Rp @t.TotalAmount.ToString("N0")</td>
+                <td class="text-end">+@t.PointsEarned.ToString("N0")</td>
+                <td class="text-end"><a asp-action="Details" asp-route-id="@t.Id" class="btn btn-sm btn-outline-secondary">Detail</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}

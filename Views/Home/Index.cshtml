@@ -1,0 +1,212 @@
+@model MembershipXXI.Models.HomeViewModel
+@{ ViewData["Title"] = "Beranda"; }
+
+<section class="hero">
+    <span class="eyebrow"><i class="bi bi-stars"></i> PROGRAM KEANGGOTAAN</span>
+    <h1>Nonton makin sering,<br /><span>untung makin banyak.</span></h1>
+    <p>Kelola member, jual tiket, kumpulkan poin, dan tukarkan dengan reward dalam satu tempat.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a asp-controller="Member" asp-action="Create" class="btn btn-primary btn-lg"><i class="bi bi-person-plus-fill me-1"></i> Daftarkan member</a>
+        <a asp-controller="Transaksi" asp-action="Create" class="btn btn-ghost btn-lg"><i class="bi bi-ticket-perforated-fill me-1"></i> Beli tiket</a>
+        <a asp-controller="Penukaran" asp-action="Create" class="btn btn-ghost btn-lg"><i class="bi bi-gift-fill me-1"></i> Tukar poin</a>
+    </div>
+</section>
+
+<section class="row g-3 mt-1">
+    <div class="col-6 col-lg-4 col-xl-2">
+        <div class="panel stat">
+            <div class="stat-icon ic-blue"><i class="bi bi-people-fill"></i></div>
+            <div><div class="stat-value">@Model.MemberCount.ToString("N0")</div><div class="stat-label">Member</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-4 col-xl-2">
+        <div class="panel stat">
+            <div class="stat-icon ic-rose"><i class="bi bi-film"></i></div>
+            <div><div class="stat-value">@Model.NowShowingCount.ToString("N0")</div><div class="stat-label">Film tayang</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-4 col-xl-2">
+        <div class="panel stat">
+            <div class="stat-icon ic-violet"><i class="bi bi-building"></i></div>
+            <div><div class="stat-value">@Model.CinemaCount.ToString("N0")</div><div class="stat-label">Bioskop aktif</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-4 col-xl-2">
+        <div class="panel stat">
+            <div class="stat-icon ic-green"><i class="bi bi-receipt"></i></div>
+            <div><div class="stat-value">@Model.TransaksiCount.ToString("N0")</div><div class="stat-label">Transaksi</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-4 col-xl-2">
+        <div class="panel stat">
+            <div class="stat-icon ic-gold"><i class="bi bi-stars"></i></div>
+            <div><div class="stat-value">@Model.TotalPointsEarned.ToString("N0")</div><div class="stat-label">Poin dibagikan</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-4 col-xl-2">
+        <div class="panel stat">
+            <div class="stat-icon ic-teal"><i class="bi bi-gift-fill"></i></div>
+            <div><div class="stat-value">@Model.PenukaranCount.ToString("N0")</div><div class="stat-label">Penukaran</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="panel panel-pad mt-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="panel-title mb-0"><i class="bi bi-cash-stack"></i> Total penjualan tiket</div>
+        <div class="stat-value">Rp @Model.TotalRevenue.ToString("N0")</div>
+    </div>
+</div>
+
+<h2 class="h5 fw-bold mt-4 mb-3">Menu cepat</h2>
+<section class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a asp-controller="Member" asp-action="Index" class="tile">
+            <span class="tile-icon"><i class="bi bi-people-fill"></i></span>
+            <span><div class="tile-title">Member</div><div class="tile-sub">Data member, poin, dan tier</div></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a asp-controller="Film" asp-action="Index" class="tile">
+            <span class="tile-icon"><i class="bi bi-film"></i></span>
+            <span><div class="tile-title">Film</div><div class="tile-sub">Katalog film dan harga tiket</div></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a asp-controller="Bioskop" asp-action="Index" class="tile">
+            <span class="tile-icon"><i class="bi bi-building"></i></span>
+            <span><div class="tile-title">Bioskop</div><div class="tile-sub">Cabang dan statusnya</div></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a asp-controller="Transaksi" asp-action="Index" class="tile">
+            <span class="tile-icon"><i class="bi bi-ticket-perforated-fill"></i></span>
+            <span><div class="tile-title">Transaksi</div><div class="tile-sub">Pembelian tiket dan poin</div></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a asp-controller="Reward" asp-action="Index" class="tile">
+            <span class="tile-icon"><i class="bi bi-gift-fill"></i></span>
+            <span><div class="tile-title">Reward</div><div class="tile-sub">Hadiah yang bisa ditukar</div></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <a asp-controller="Penukaran" asp-action="Index" class="tile">
+            <span class="tile-icon"><i class="bi bi-arrow-left-right"></i></span>
+            <span><div class="tile-title">Penukaran</div><div class="tile-sub">Riwayat tukar poin</div></span>
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+</section>
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <h2 class="h5 fw-bold mb-0">Sedang tayang</h2>
+    <a asp-controller="Film" asp-action="Index" class="small fw-semibold text-decoration-none">Lihat semua</a>
+</div>
+@if (!Model.NowShowing.Any())
+{
+    <div class="empty panel panel-pad"><i class="bi bi-film"></i><p>Belum ada film yang sedang tayang.</p></div>
+}
+else
+{
+    <section class="row g-3">
+        @for (var i = 0; i < Model.NowShowing.Count; i++)
+        {
+            var f = Model.NowShowing[i];
+            <div class="col-6 col-lg-3">
+                <div class="panel panel-pad h-100">
+                    <div class="poster pg-@(i % 4)">
+                        <i class="bi bi-film"></i>
+                        <div class="poster-title">@f.Title</div>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-between align-items-center">
+                        <span class="film-meta">@f.Genre &middot; @f.DurationMinutes mnt</span>
+                        <span class="badge text-bg-dark">@f.Rating.Label()</span>
+                    </div>
+                    <div class="fw-bold mt-1">Rp @f.TicketPrice.ToString("N0")</div>
+                </div>
+            </div>
+        }
+    </section>
+}
+
+<section class="row g-3 mt-1">
+    <div class="col-lg-5">
+        <div class="panel panel-pad h-100">
+            <h3 class="panel-title"><i class="bi bi-trophy-fill"></i> Member poin tertinggi</h3>
+            @if (!Model.TopMembers.Any())
+            {
+                <p class="text-muted mb-0">Belum ada member.</p>
+            }
+            else
+            {
+                for (var i = 0; i < Model.TopMembers.Count; i++)
+                {
+                    var m = Model.TopMembers[i];
+                    <div class="list-row">
+                        <span class="rank rank-@(i + 1)">@(i + 1)</span>
+                        <div class="flex-grow-1">
+                            <a asp-controller="Member" asp-action="Details" asp-route-id="@m.CardNumber" class="fw-semibold text-decoration-none text-reset">@m.FullName</a>
+                            <div><span class="tier tier-@m.Tier.ToString().ToLower()">@m.Tier</span></div>
+                        </div>
+                        <div class="fw-bold">@m.Points.ToString("N0")</div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="panel panel-pad h-100">
+            <h3 class="panel-title"><i class="bi bi-bar-chart-fill"></i> Sebaran tier member</h3>
+            @foreach (var t in Enum.GetValues<MembershipTier>())
+            {
+                var c = Model.TierCounts.TryGetValue(t, out var n) ? n : 0;
+                var pct = Model.MemberCount == 0 ? 0 : c * 100 / Model.MemberCount;
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <span>@t</span><span class="text-muted">@c member (@(pct)%)</span>
+                    </div>
+                    <div class="tier-bar"><div class="tier-fill tf-@t.ToString().ToLower()" style="width:@(pct)%"></div></div>
+                </div>
+            }
+            <div class="small text-muted">Tier ditentukan dari poin: Silver 1.000, Gold 5.000, Platinum 10.000.</div>
+        </div>
+    </div>
+</section>
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <h2 class="h5 fw-bold mb-0">Transaksi terbaru</h2>
+    <a asp-controller="Transaksi" asp-action="Index" class="small fw-semibold text-decoration-none">Lihat semua</a>
+</div>
+@if (!Model.RecentTransaksi.Any())
+{
+    <div class="empty panel panel-pad"><i class="bi bi-receipt"></i><p>Belum ada transaksi. Mulai dengan membeli tiket untuk seorang member.</p></div>
+}
+else
+{
+    <div class="table-responsive panel">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>Waktu</th><th>Member</th><th>Film</th><th>Bioskop</th><th class="text-end">Total</th><th class="text-end">Poin</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var t in Model.RecentTransaksi)
+            {
+                <tr>
+                    <td class="text-nowrap">@t.CreatedAt.ToLocalTime().ToString("dd MMM, HH:mm")</td>
+                    <td>@t.Member.FullName</td>
+                    <td>@t.Film.Title</td>
+                    <td>@t.Bioskop.Name</td>
+                    <td class="text-end">Rp @t.TotalAmount.ToString("N0")</td>
+                    <td class="text-end fw-bold">+@t.PointsEarned.ToString("N0")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,21 @@
+@model MembershipXXI.Models.Film
+@{ ViewData["Title"] = "Hapus film"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-trash3-fill"></i>Hapus film?</h1>
+    </div>
+</div>
+<div class="col-lg-7 col-xl-6 px-0">
+<div class="panel panel-pad">
+<div class="alert alert-warning">
+    Film <strong>@Model.Title</strong> (@Model.Genre) akan dihapus permanen.
+    Film yang sudah punya riwayat transaksi tidak bisa dihapus.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash3-fill me-1"></i>Hapus film</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Batal</a>
+</form>
+</div>
+</div>

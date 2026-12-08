@@ -1,0 +1,48 @@
+@model List<MembershipXXI.Models.Penukaran>
+@{ ViewData["Title"] = "Penukaran poin"; }
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-arrow-left-right"></i>Riwayat penukaran poin</h1>
+        <p class="page-sub">Riwayat penukaran poin dengan reward.</p>
+    </div>
+    <a asp-action="Create" asp-route-card="@ViewData["card"]" class="btn btn-success"><i class="bi bi-gift-fill me-1"></i>Tukar poin</a>
+</div>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+<form method="get" class="row g-2 mb-3 toolbar">
+    <div class="col-sm-6 col-md-4">
+        <input name="card" value="@ViewData["card"]" class="form-control" placeholder="Filter nomor kartu member" />
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-secondary"><i class="bi bi-funnel me-1"></i>Filter</button></div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty panel panel-pad"><i class="bi bi-inbox"></i><p>Belum ada penukaran yang cocok.</p></div>
+}
+else
+{
+    <div class="table-responsive panel">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>Waktu</th><th>Member</th><th>Reward</th><th class="text-end">Poin dipakai</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td class="text-nowrap">@p.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</td>
+                <td>@p.Member.FullName <span class="text-muted small">@p.Member.CardNumber</span></td>
+                <td>@p.Reward.Name</td>
+                <td class="text-end">-@p.PointsSpent.ToString("N0")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
